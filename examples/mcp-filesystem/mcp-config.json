@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem"],
+      "env": {
+        "ALLOWED_DIRECTORIES": "/workspace"
+      },
+      "description": "File system access via MCP",
+      "capabilities": ["read", "write", "list"],
+      "enabled": true
+    }
+  }
+}

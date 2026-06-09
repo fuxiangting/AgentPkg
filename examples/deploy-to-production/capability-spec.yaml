@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: Capability
+metadata:
+  name: deploy-to-production
+  version: 1.0.0
+  description: Production deployment capability with pre-check, rollback, and context injection
+  author: AgentPkg Team
+  license: MIT
+  tags:
+    - deployment
+    - production
+    - critical
+
+declares:
+  tools:
+    - name: deploy
+      description: Deploy application to production environment
+      parameters:
+        - name: environment
+          type: string
+          required: true
+          description: Target environment (prod, staging)
+        - name: version
+          type: string
+          required: true
+          description: Version tag to deploy
+        - name: wait
+          type: boolean
+          required: false
+          default: true
+          description: Wait for deployment to complete
+      riskLevel: critical
+      requiresApproval: true
+      destructive: false
+
+  hooks:
+    - name: pre-deployment-check
+      trigger: before_tool_call
+      selector: tool.name == "deploy"
+      action: hooks/pre-check.py
+      priority: 100
+
+    - name: rollback-on-failure
+      trigger: on_error
+      selector: tool.name == "deploy"
+      action: hooks/rollback.py
+      priority: 50
+
+  promptFragments:
+    - name: deployment-context
+      description: Context about current deployment state
+      inject: system_prompt
+      condition: tool.name == "deploy"
+
+  memoryHooks:
+    - event: tool_success
+      selector: tool.name == "deploy"
+      operation: encode
+      content: "Deployment {{result.environment}}@{{result.version}} completed successfully"
+    - event: tool_failure
+      selector: tool.name == "deploy"
+      operation: consolidate
+      content: "Deployment failure recorded for analysis"
+
+constraints:
+  deniedTools: []
+  deniedNamespaces: []
+  maxExecutionTime: 600
+  networkAccess: restricted
+  fileSystemAccess: read-only
+  envVarAccess:
+    - DEPLOY_TOKEN
+    - DEPLOY_ENV
+
+dataClassification:
+  inputs:
+    - type: deployment-status
+      sensitivity: confidential
+      handling: Must be encrypted at rest and in transit
+  outputs:
+    - type: deployment-status
+      sensitivity: confidential
+
+audit:
+  logLevel: detailed
+  retentionDays: 180
+  exportTo:
+    - audit-logger
+    - siem
+
+lifecycle:
+  autoEnable: false
+  defaultPriority: 80
+  rollbackOnFailure: true
+  deprecationNotice: null
+  sunsetDate: null

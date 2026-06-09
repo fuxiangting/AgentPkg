@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Capability
+metadata:
+  name: web-search
+  version: 1.0.0
+  description: Lightweight web search tool for information retrieval
+  author: AgentPkg Team
+  license: MIT
+  tags:
+    - search
+    - web
+    - information-retrieval
+
+declares:
+  tools:
+    - name: search
+      description: Search the web for information
+      parameters:
+        - name: query
+          type: string
+          required: true
+          description: Search query string
+        - name: limit
+          type: integer
+          required: false
+          default: 10
+          description: Maximum number of results
+        - name: source
+          type: string
+          required: false
+          default: "general"
+          description: Search source (general, news, scholar)
+      riskLevel: medium
+      requiresApproval: false
+      rateLimit:
+        maxCalls: 50
+        windowMinutes: 60
+
+constraints:
+  networkAccess: full
+  fileSystemAccess: none
+  envVarAccess: []
+
+lifecycle:
+  autoEnable: true
+  defaultPriority: 50
+  rollbackOnFailure: false

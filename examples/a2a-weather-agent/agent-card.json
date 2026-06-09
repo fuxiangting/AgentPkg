@@ -1,0 +1,31 @@
+{
+  "name": "Weather Agent",
+  "version": "1.0.0",
+  "description": "Provides weather information and forecasts for any location",
+  "url": "https://weather-agent.example.com",
+  "provider": {
+    "organization": "Weather Services Inc",
+    "email": "support@weather-agent.example.com"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "skills": [
+    {
+      "name": "get_current_weather",
+      "description": "Get current weather conditions for a location"
+    },
+    {
+      "name": "get_forecast",
+      "description": "Get weather forecast for upcoming days"
+    },
+    {
+      "name": "get_alerts",
+      "description": "Get weather alerts and warnings"
+    }
+  ],
+  "defaultInputModes": ["text", "audio"],
+  "defaultOutputModes": ["text", "audio"]
+}

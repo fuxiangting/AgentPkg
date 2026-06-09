@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentpkg"
+version = "0.1.0"
+description = "npm + Docker Registry for Agent Capabilities — capability packaging, signing, registry, enforcement, audit, and policy governance"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Xiangting Fu", email = "fuxiangting@outlook.com"},
+]
+keywords = ["agent", "capability", "governance", "registry", "enforcement", "mcp", "a2a", "audit", "policy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "click>=8.0",
+    "aiosqlite>=0.19",
+]
+
+[project.optional-dependencies]
+crypto = ["cryptography>=41.0"]
+rich = ["rich>=13.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "mypy>=1.5",
+    "cryptography>=41.0",
+    "rich>=13.0",
+]
+all = ["agentpkg[crypto,rich]"]
+
+[project.scripts]
+agentpkg = "agentpkg.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fuxiangting/AgentPkg"
+Repository = "https://github.com/fuxiangting/AgentPkg"
+Documentation = "https://github.com/fuxiangting/AgentPkg#readme"
+Issues = "https://github.com/fuxiangting/AgentPkg/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agentpkg = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks integration tests",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
